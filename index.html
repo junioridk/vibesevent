@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Huish EngSoc Fundraiser | Richard Huish College</title>
+  <style>
+    :root {
+      --huish-red: #e84b3a;
+      --huish-magenta: #b80e80;
+      --bg-dark: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: var(--huish-red);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--huish-red);
+    }
+
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--huish-red), var(--huish-magenta));
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(232, 75, 58, 0.15);
+      color: var(--huish-red);
+      border: 1px solid var(--huish-red);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+    }
+
+    .hero-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .progress-track {
+      background: var(--bg-dark);
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 1rem 0 0.5rem;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      width: 68%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--huish-red), var(--huish-magenta));
+    }
+
+    .meta-list {
+      margin-top: 1.25rem;
+      list-style: none;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .meta-list li {
+      padding: 0.35rem 0;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Goals Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .price-tag {
+      display: inline-block;
+      margin-top: 1rem;
+      font-family: monospace;
+      color: var(--huish-red);
+      font-weight: 700;
+    }
+
+    /* Schedule Table */
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+    }
+
+    .time {
+      font-family: monospace;
+      color: var(--huish-red);
+      font-weight: 700;
+    }
+
+    .room {
+      background: var(--bg-dark);
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* FAQ */
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    details p {
+      margin-top: 0.75rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .schedule-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">HUISH <span>ENGSOC</span> // FUNDRAISER</div>
+      <nav>
+        <ul>
+          <li><a href="#goals">What We're Funding</a></li>
+          <li><a href="#schedule">Event Schedule</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#pledge" class="btn">Pledge Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <span class="badge">Richard Huish College • Taunton</span>
+        <h1>Build the Future with Huish Engineering Society</h1>
+        <p>Join us for a full-day engineering showcase, live robotics demos, and hardware build challenges to raise funds for student-led STEM projects at Richard Huish College.</p>
+        <a href="#schedule" class="btn">View Event Timetable</a>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Fundraising Target: £1,200</h3>
+        <p style="font-size: 0.9rem; color: var(--text-muted);">£815 raised so far from students, staff & local sponsors</p>
+        <div class="progress-track">
+          <div class="progress-fill"></div>
+        </div>
+        <ul class="meta-list">
+          <li><strong>Date:</strong> Thursday, 14 May 2026</li>
+          <li><strong>Location:</strong> Willow Building & Main Atrium, South Road</li>
+          <li><strong>Entry:</strong> £2 Suggested Donation (All Welcome)</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section id="goals">
+      <h2 class="section-title">What Your Donations Fund</h2>
+      <p class="section-sub">100% of proceeds go directly toward workshop equipment and competition entry fees.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>3D Printer Filament & Parts</h3>
+          <p>PLA/PETG spools, replacement nozzles, and build plates for rapid prototyping student CAD designs.</p>
+          <span class="price-tag">Goal: £350</span>
+        </article>
+        <article class="card">
+          <h3>Microcontrollers & Sensors</h3>
+          <p>ESP32 boards, Raspberry Pi Picos, ultrasonic sensors, and breadboards for beginner electronics workshops.</p>
+          <span class="price-tag">Goal: £450</span>
+        </article>
+        <article class="card">
+          <h3>National Competition Entry</h3>
+          <p>Registration and travel support for the Huish EngSoc team entering regional robotics & CAD challenges.</p>
+          <span class="price-tag">Goal: £400</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <h2 class="section-title">Event Day Schedule</h2>
+      <p class="section-sub">Drop in during study periods or lunch breaks to watch live builds and enter challenges.</p>
+
+      <div class="schedule-row">
+        <span class="time">09:30 – 11:00</span>
+        <div><strong>CAD Speed-Modelling Challenge</strong> — Design a load-bearing bracket in 20 minutes.</div>
+        <span class="room">Willow Lab 2</span>
+      </div>
+      <div class="schedule-row">
+        <span class="time">12:15 – 13:15</span>
+        <div><strong>Lunchtime Robot Sumo & Bake Sale</strong> — Live autonomous bot battles and fundraising stalls.</div>
+        <span class="room">Main Atrium</span>
+      </div>
+      <div class="schedule-row">
+        <span class="time">14:00 – 15:30</span>
+        <div><strong>Soldering & PCB Badge Workshop</strong> — Build and keep a custom flashing LED Huish badge.</div>
+        <span class="room">Electronics Room</span>
+      </div>
+      <div class="schedule-row">
+        <span class="time">15:45 – 16:30</span>
+        <div><strong>Bridge Stress-Test Finale & Raffle Draw</strong> — Testing balsa wood bridges to destruction.</div>
+        <span class="room">Main Atrium</span>
+      </div>
+    </section>
+
+    <section id="faq">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-sub">Everything you need to know before attending.</p>
+
+      <details>
+        <summary>Do I need to study Physics or Maths to join Huish EngSoc?</summary>
+        <p>Not at all! Huish Engineering Society is open to all Richard Huish College students regardless of your A-Level or Vocational courses.</p>
+      </details>
+      <details>
+        <summary>How can I enter the Bridge Stress-Test or CAD Challenge?</summary>
+        <p>Sign up at the Huish EngSoc desk in the Main Atrium before 12:30 PM on the day, or register your team via the pledge button above.</p>
+      </details>
+      <details>
+        <summary>Can local businesses or parents sponsor a kit?</summary>
+        <p>Yes—sponsors contributing £50 or more get their name or logo featured on our society banner and competition robot chassis.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer id="pledge">
+    <p><strong>Huish Engineering Society (Huish EngSoc)</strong> • Richard Huish College, South Road, Taunton TA1 3DZ</p>
+    <p style="margin-top: 0.4rem;">Built with pure HTML & CSS for Hack Club</p>
+  </footer>
+
+</body>
+</html>
