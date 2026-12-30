@@ -14,6 +14,20 @@
       --text-main: #0f172a;
       --text-muted: #475569;
       --border: #cbd5e1;
+      --header-bg: rgba(255, 255, 255, 0.92);
+      --grid-color: rgba(71, 185, 255, 0.14);
+    }
+
+    /* Feature 1: Dark Mode Theme Variables */
+    body:has(#dark-toggle:checked) {
+      --bg-light: #0f172a;
+      --surface: #1e293b;
+      --surface-light: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --header-bg: rgba(15, 23, 42, 0.92);
+      --grid-color: rgba(71, 185, 255, 0.1);
     }
 
     * {
@@ -30,11 +44,12 @@
       font-family: system-ui, -apple-system, sans-serif;
       background-color: var(--bg-light);
       background-image: 
-        linear-gradient(to right, rgba(71, 185, 255, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(71, 185, 255, 0.14) 1px, transparent 1px);
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
       background-size: 28px 28px;
       color: var(--text-main);
       line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     /* Navigation */
@@ -42,7 +57,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 255, 255, 0.92);
+      background: var(--header-bg);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
     }
@@ -72,8 +87,9 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 1.5rem;
+      gap: 1.25rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     nav a {
@@ -84,7 +100,48 @@
     }
 
     nav a:hover {
-      color: var(--huish-blue-dark);
+      color: var(--huish-blue);
+    }
+
+    /* Dark Mode Toggle Button */
+    #dark-toggle {
+      display: none;
+    }
+
+    .theme-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-main);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .theme-switch:hover {
+      border-color: var(--huish-blue);
+    }
+
+    #dark-toggle:checked + .theme-switch {
+      border-color: var(--huish-blue);
+      color: var(--huish-blue);
+    }
+
+    .theme-switch .label-light {
+      display: none;
+    }
+
+    #dark-toggle:checked + .theme-switch .label-dark {
+      display: none;
+    }
+
+    #dark-toggle:checked + .theme-switch .label-light {
+      display: inline;
     }
 
     .btn {
@@ -126,6 +183,12 @@
       font-weight: 700;
       margin-bottom: 1rem;
       text-transform: uppercase;
+    }
+
+    body:has(#dark-toggle:checked) .badge,
+    body:has(#dark-toggle:checked) .price-tag,
+    body:has(#dark-toggle:checked) .time {
+      color: var(--huish-blue);
     }
 
     .hero h1 {
@@ -309,7 +372,14 @@
           <li><a href="#schedule">Event Schedule</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li>
-            <a href="https://hackclub.com" target="_blank" rel="noopener noreferrer" class="btn">
+            <input type="checkbox" id="dark-toggle" />
+            <label for="dark-toggle" class="theme-switch">
+              <span class="label-dark">Dark Mode</span>
+              <span class="label-light">Light Mode</span>
+            </label>
+          </li>
+          <li>
+            <a href="https://hcb.hackclub.com/donations/start/huish-engineering-society" target="_blank" rel="noopener noreferrer" class="btn">
               Donate Now
             </a>
           </li>
@@ -338,7 +408,7 @@
           <li><strong>Location:</strong> Willow Building & Main Atrium, South Road</li>
           <li><strong>Entry:</strong> £2 Suggested Donation (All Welcome)</li>
         </ul>
-        <a href="https://hackclub.com" target="_blank" rel="noopener noreferrer" class="btn" style="display: block; text-align: center; margin-top: 1.25rem;">
+        <a href="https://hcb.hackclub.com/donations/start/huish-engineering-society" target="_blank" rel="noopener noreferrer" class="btn" style="display: block; text-align: center; margin-top: 1.25rem;">
           Donate via Hack Club Bank (HCB) →
         </a>
       </aside>
