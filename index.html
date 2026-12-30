@@ -222,7 +222,8 @@
     body:has(#dark-toggle:checked) .badge,
     body:has(#dark-toggle:checked) .price-tag,
     body:has(#dark-toggle:checked) .time,
-    body:has(#dark-toggle:checked) .cd-num {
+    body:has(#dark-toggle:checked) .cd-num,
+    body:has(#dark-toggle:checked) .build-link {
       color: var(--huish-blue);
     }
 
@@ -406,6 +407,163 @@
       font-weight: 700;
     }
 
+    /* FEATURE 3: Past Builds Gallery & Pure-CSS Lightbox */
+    .build-card {
+      display: block;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .build-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--huish-blue);
+      box-shadow: 0 10px 20px rgba(71, 185, 255, 0.16);
+    }
+
+    .build-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: var(--surface-light);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .build-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .build-card:hover .build-thumb img {
+      transform: scale(1.04);
+    }
+
+    .build-body {
+      padding: 1.25rem 1.5rem 1.5rem;
+    }
+
+    .build-body h3 {
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .build-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .build-link {
+      display: inline-block;
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--huish-blue-dark);
+    }
+
+    /* Pure-CSS Lightbox Overlay (:target) */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(6px);
+      padding: 1.5rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox:target {
+      display: flex;
+    }
+
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      cursor: default;
+    }
+
+    .lightbox-dialog {
+      position: relative;
+      z-index: 2;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 680px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-dialog img {
+      width: 100%;
+      max-height: 400px;
+      object-fit: cover;
+      display: block;
+      background: #000;
+    }
+
+    .lightbox-content {
+      padding: 1.5rem;
+    }
+
+    .lightbox-content h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.4rem;
+      color: var(--text-main);
+    }
+
+    .lightbox-content p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .lightbox-specs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .spec-pill {
+      font-family: monospace;
+      font-size: 0.8rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 0.85rem;
+      right: 0.85rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .lightbox-close:hover {
+      background: var(--huish-blue);
+    }
+
     /* Schedule Table */
     .schedule-row {
       display: grid;
@@ -482,6 +640,7 @@
       <nav>
         <ul>
           <li><a href="#goals">What We're Funding</a></li>
+          <li><a href="#builds">Past Builds</a></li>
           <li><a href="#schedule">Event Schedule</a></li>
           <li><a href="#faq">FAQ</a></li>
           <li>
@@ -575,6 +734,46 @@
       </div>
     </section>
 
+    <!-- Feature 3: Past EngSoc Builds Gallery -->
+    <section id="builds">
+      <h2 class="section-title">Past Huish EngSoc Builds</h2>
+      <p class="section-sub">Click any student-built project below to inspect the hardware and specs.</p>
+      <div class="grid-3">
+        <a href="#build-arm" class="build-card">
+          <div class="build-thumb">
+            <img src="images/robot-arm.jpg" alt="Student-built 3D printed robotic arm" />
+          </div>
+          <div class="build-body">
+            <h3>3D-Printed Robotic Arm</h3>
+            <p>Multi-axis articulated arm designed in CAD and driven by high-torque servo motors.</p>
+            <span class="build-link">Inspect Build →</span>
+          </div>
+        </a>
+
+        <a href="#build-turret" class="build-card">
+          <div class="build-thumb">
+            <img src="images/turret.jpeg" alt="Automated tracking turret project" />
+          </div>
+          <div class="build-body">
+            <h3>Pan-Tilt Tracking Turret</h3>
+            <p>Dual-axis gimbal mechanism built to test sensor tracking and precision servo control.</p>
+            <span class="build-link">Inspect Build →</span>
+          </div>
+        </a>
+
+        <a href="#build-car" class="build-card">
+          <div class="build-thumb">
+            <img src="images/car.jpeg" alt="Autonomous rover chassis build" />
+          </div>
+          <div class="build-body">
+            <h3>Autonomous Rover Chassis</h3>
+            <p>Custom microcontroller-powered vehicle built for obstacle avoidance and sumo challenges.</p>
+            <span class="build-link">Inspect Build →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <section id="schedule">
       <h2 class="section-title">Event Day Schedule</h2>
       <p class="section-sub">Drop in during study periods or lunch breaks to watch live builds and enter challenges.</p>
@@ -619,6 +818,58 @@
       </details>
     </section>
   </main>
+
+  <!-- Pure-CSS Lightbox Modals for Past Builds -->
+  <div id="build-arm" class="lightbox">
+    <a href="#builds" class="lightbox-backdrop" aria-label="Close modal"></a>
+    <div class="lightbox-dialog">
+      <a href="#builds" class="lightbox-close" aria-label="Close">&times;</a>
+      <img src="images/robot-arm.jpg" alt="Student-built 3D printed robotic arm" />
+      <div class="lightbox-content">
+        <h3>3D-Printed Robotic Arm</h3>
+        <p>Modelled from scratch by Huish EngSoc members and printed on our society 3D printers. Your donations directly fund the PLA+ filament and metal-gear servos used in builds like this.</p>
+        <div class="lightbox-specs">
+          <span class="spec-pill">PLA+ Printed</span>
+          <span class="spec-pill">Servo Actuated</span>
+          <span class="spec-pill">Student CAD</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="build-turret" class="lightbox">
+    <a href="#builds" class="lightbox-backdrop" aria-label="Close modal"></a>
+    <div class="lightbox-dialog">
+      <a href="#builds" class="lightbox-close" aria-label="Close">&times;</a>
+      <img src="images/turret.jpeg" alt="Automated tracking turret project" />
+      <div class="lightbox-content">
+        <h3>Pan-Tilt Tracking Turret</h3>
+        <p>Built during our electronics and embedded systems sessions to test PWM servo control and sensor feedback loops.</p>
+        <div class="lightbox-specs">
+          <span class="spec-pill">2-Axis Gimbal</span>
+          <span class="spec-pill">Microcontroller</span>
+          <span class="spec-pill">Custom Mounts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="build-car" class="lightbox">
+    <a href="#builds" class="lightbox-backdrop" aria-label="Close modal"></a>
+    <div class="lightbox-dialog">
+      <a href="#builds" class="lightbox-close" aria-label="Close">&times;</a>
+      <img src="images/car.jpeg" alt="Autonomous rover chassis build" />
+      <div class="lightbox-content">
+        <h3>Autonomous Rover Chassis</h3>
+        <p>Our competition rover platform featuring ultrasonic distance sensors, motor drivers, and a modular 3D-printed chassis.</p>
+        <div class="lightbox-specs">
+          <span class="spec-pill">Ultrasonic Array</span>
+          <span class="spec-pill">DC Geared Motors</span>
+          <span class="spec-pill">ESP32 / Pico</span>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer id="donate">
     <p><strong>Huish Engineering Society (Huish EngSoc)</strong> • Richard Huish College, South Road, Taunton TA1 3DZ</p>
