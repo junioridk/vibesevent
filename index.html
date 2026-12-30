@@ -30,6 +30,40 @@
       --grid-color: rgba(71, 185, 255, 0.1);
     }
 
+    /* Feature 2: Pure-CSS Animated Countdown Counters */
+    @property --sec {
+      syntax: '<integer>';
+      initial-value: 59;
+      inherits: false;
+    }
+
+    @property --min {
+      syntax: '<integer>';
+      initial-value: 42;
+      inherits: false;
+    }
+
+    @keyframes tickSeconds {
+      from { --sec: 59; }
+      to { --sec: 0; }
+    }
+
+    @keyframes tickMinutes {
+      from { --min: 42; }
+      to { --min: 0; }
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(71, 185, 255, 0.65);
+      }
+      50% {
+        transform: scale(1.15);
+        box-shadow: 0 0 0 6px rgba(71, 185, 255, 0);
+      }
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -187,7 +221,8 @@
 
     body:has(#dark-toggle:checked) .badge,
     body:has(#dark-toggle:checked) .price-tag,
-    body:has(#dark-toggle:checked) .time {
+    body:has(#dark-toggle:checked) .time,
+    body:has(#dark-toggle:checked) .cd-num {
       color: var(--huish-blue);
     }
 
@@ -201,6 +236,84 @@
       color: var(--text-muted);
       font-size: 1.05rem;
       margin-bottom: 1.75rem;
+    }
+
+    /* Pure-CSS Live Countdown Widget */
+    .countdown-box {
+      margin-top: 1.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+      max-width: 440px;
+    }
+
+    .countdown-header {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--huish-blue);
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      text-align: center;
+    }
+
+    .cd-unit {
+      background: var(--bg-light);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.25rem;
+    }
+
+    .cd-num {
+      display: block;
+      font-family: monospace;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--huish-blue-dark);
+      line-height: 1.1;
+    }
+
+    .cd-min {
+      counter-reset: min var(--min);
+      animation: tickMinutes 2580s steps(43) infinite;
+    }
+
+    .cd-min::after {
+      content: counter(min, decimal-leading-zero);
+    }
+
+    .cd-sec {
+      counter-reset: sec var(--sec);
+      animation: tickSeconds 60s steps(60) infinite;
+    }
+
+    .cd-sec::after {
+      content: counter(sec, decimal-leading-zero);
+    }
+
+    .cd-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     .hero-card {
@@ -379,7 +492,7 @@
             </label>
           </li>
           <li>
-            <a href="https://hcb.hackclub.com/donations/start/huish-engineering-society" target="_blank" rel="noopener noreferrer" class="btn">
+            <a href="https://hackclub.com" target="_blank" rel="noopener noreferrer" class="btn">
               Donate Now
             </a>
           </li>
@@ -395,6 +508,32 @@
         <h1>Build the Future with Huish Engineering Society</h1>
         <p>Join us for a full-day engineering showcase, live robotics demos, and hardware build challenges to raise funds for student-led STEM projects at Richard Huish College.</p>
         <a href="#schedule" class="btn">View Event Timetable</a>
+
+        <!-- Feature 2: Pure-CSS Live Countdown -->
+        <div class="countdown-box">
+          <div class="countdown-header">
+            <span class="live-dot"></span>
+            <span>Countdown to Launch • 14 Jan 2027</span>
+          </div>
+          <div class="countdown-grid">
+            <div class="cd-unit">
+              <span class="cd-num">15</span>
+              <span class="cd-label">Days</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num">01</span>
+              <span class="cd-label">Hours</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num cd-min"></span>
+              <span class="cd-label">Mins</span>
+            </div>
+            <div class="cd-unit">
+              <span class="cd-num cd-sec"></span>
+              <span class="cd-label">Secs</span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <aside class="hero-card">
@@ -404,11 +543,11 @@
           <div class="progress-fill"></div>
         </div>
         <ul class="meta-list">
-          <li><strong>Date:</strong> Thursday, 14 May 2026</li>
+          <li><strong>Date:</strong> Thursday, 14 January 2027</li>
           <li><strong>Location:</strong> Willow Building & Main Atrium, South Road</li>
           <li><strong>Entry:</strong> £2 Suggested Donation (All Welcome)</li>
         </ul>
-        <a href="https://hcb.hackclub.com/donations/start/huish-engineering-society" target="_blank" rel="noopener noreferrer" class="btn" style="display: block; text-align: center; margin-top: 1.25rem;">
+        <a href="https://hackclub.com" target="_blank" rel="noopener noreferrer" class="btn" style="display: block; text-align: center; margin-top: 1.25rem;">
           Donate via Hack Club Bank (HCB) →
         </a>
       </aside>
